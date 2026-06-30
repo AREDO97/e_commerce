@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CartItemController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,3 +20,18 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+// product model
+
+Route::resource('products', ProductController::class);
+//addToCart cart-item-controller
+Route::post('/cart/{id}',[CartItemController::class,'addToCart']);
+// user cart items
+Route::get('/user_cart_items',function(){
+return view('products.user_cart_items');
+})->name('cartItems');
+//increaseQuantity
+Route::post('/increaseQuantity/{cartItem}',[CartItemController::class,'increaseQuantity']);
+// reduce quantity of cart items
+Route::post('/reduceQuantity/{cartItem}',[CartItemController::class,'reduceQuantity']);
+//remove item from cart
+Route::post('/removeItem/{cartItem}',[CartItemController::class,'removeItem']);

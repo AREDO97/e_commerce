@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    // cart-items
+     public function cart_items()
+    {
+        return $this->hasMany(Cart_item::class);
+    }
 }
