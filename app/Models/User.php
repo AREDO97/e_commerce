@@ -9,8 +9,9 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Nette\Schema\Message;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password','course','image','year_of_study'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -33,5 +34,25 @@ class User extends Authenticatable
      public function cart_items()
     {
         return $this->hasMany(Cart_item::class);
+    }
+    //orders
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+    //profile info
+    public function profile()
+    {
+        return $this->hasOne(Profile::class);
+    }
+    //messages
+    public function messages()
+    {
+        return $this->hasMany(Message::class);
+    }
+    //videos
+    public function videos()
+    {
+        return $this->hasMany(Video::class);
     }
 }

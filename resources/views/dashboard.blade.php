@@ -6,6 +6,23 @@
         <a href="{{ route('products.index')}}">
             all products
         </a>
+        <a href="{{ route('orders.index') }}">
+            my orders
+        </a>
+        <a href="{{ route('customer_orders') }}">
+            customer orders
+        </a>
+
+        <a href="{{ route('view_profile') }}">
+            my profile
+        </a>
+        <a href="{{ route('allUsers') }}">
+            contacts
+        </a>
+        <a href="{{ route('messages.index') }}">messages</a>
+        <a href="{{ route('videos.index') }}">
+            videos
+        </a>
     </x-slot>
     
 
